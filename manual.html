@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual ilustrado — Editor de Textos com Comentários Exportáveis JWLIBRARY</title>
+<meta name="description" content="Manual com imagens reais de cada parte do editor: criar o esboço, comentar, trazer referências, exportar e mais.">
+<meta name="color-scheme" content="light dark">
+<style>
+    :root {
+        --bg-body: #f4f4f9;
+        --bg-cartao: #ffffff;
+        --cor-texto: #2b2b2b;
+        --cor-texto-suave: #5b5b63;
+        --border-suave: #e4e2dd;
+        --accent: #2b579a;
+        --accent-fraco: #e7eefb;
+        --radius: 14px;
+        --radius-sm: 9px;
+        --shadow-md: 0 6px 16px rgba(20,20,30,.09), 0 2px 4px rgba(20,20,30,.06);
+        --shadow-lift: 0 10px 24px rgba(20,20,30,.16), 0 3px 8px rgba(20,20,30,.08);
+        --bg-img: #eef1ef;
+        --border-img: #cfd8d3;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg-body: #121212;
+            --bg-cartao: #1e1e1e;
+            --cor-texto: #e6e6e6;
+            --cor-texto-suave: #a8a8ad;
+            --border-suave: #333333;
+            --accent: #7fa8e0;
+            --accent-fraco: #1c2a3d;
+            --bg-img: #1b211d;
+            --border-img: #3a453e;
+        }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+        margin: 0; background: var(--bg-body); color: var(--cor-texto);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); }
+    .topo {
+        position: sticky; top: 0; z-index: 50; background: var(--bg-cartao);
+        border-bottom: 1px solid var(--border-suave); padding: 14px 18px;
+        box-shadow: var(--shadow-md);
+    }
+    .topo h1 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+    .topo p { margin: 4px 0 0; font-size: .85rem; color: var(--cor-texto-suave); }
+    .layout { display: flex; max-width: 1180px; margin: 0 auto; align-items: flex-start; }
+    nav.sumario {
+        position: sticky; top: 76px; flex: 0 0 260px; margin: 28px 0 28px 18px;
+        background: var(--bg-cartao); border: 1px solid var(--border-suave); border-radius: var(--radius);
+        padding: 14px; box-shadow: var(--shadow-md); max-height: calc(100vh - 110px); overflow: auto;
+    }
+    nav.sumario strong { display: block; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--cor-texto-suave); margin: 0 0 8px 4px; }
+    nav.sumario ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+    nav.sumario li { counter-increment: s; }
+    nav.sumario a {
+        display: block; padding: 7px 8px; border-radius: var(--radius-sm); text-decoration: none; color: var(--cor-texto);
+        font-size: .92rem;
+    }
+    nav.sumario a::before { content: counter(s) ". "; color: var(--cor-texto-suave); }
+    nav.sumario a:hover, nav.sumario a:focus-visible { background: var(--accent-fraco); }
+    main { flex: 1 1 auto; min-width: 0; padding: 28px 18px 80px; max-width: 760px; }
+    section { margin: 0 0 56px; scroll-margin-top: 76px; }
+    section h2 { font-size: 1.3rem; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+    section h2 .num {
+        display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%;
+        background: var(--accent); color: #fff; font-size: .82rem; font-weight: 700; flex: none;
+    }
+    section > p { color: var(--cor-texto-suave); margin: 10px 0 18px; max-width: 62ch; }
+    section > p b, section > p strong { color: var(--cor-texto); }
+    .figuras { display: flex; flex-wrap: wrap; gap: 18px; }
+    figure { margin: 0; background: var(--bg-cartao); border: 1px solid var(--border-suave); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow-md); }
+    figure.mobile { width: 240px; }
+    figure.desktop { width: 100%; flex-basis: 100%; }
+    figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); border: 1px solid var(--border-img); background: var(--bg-img); }
+    figcaption { font-size: .82rem; color: var(--cor-texto-suave); margin-top: 8px; line-height: 1.4; }
+    .voltar { display: inline-block; margin-top: -4px; font-size: .82rem; }
+    .caixa-nota {
+        background: var(--accent-fraco); border: 1px solid var(--border-suave); border-radius: var(--radius-sm);
+        padding: 10px 14px; font-size: .88rem; color: var(--cor-texto); margin: 0 0 18px;
+    }
+    .rodape {
+        max-width: 760px; margin: 0 auto 60px; padding: 0 18px; color: var(--cor-texto-suave); font-size: .85rem;
+        border-top: 1px solid var(--border-suave); padding-top: 18px;
+    }
+    .chips-mobile { display: none; }
+    @media (max-width: 899px) {
+        nav.sumario { display: none; }
+        .chips-mobile {
+            display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px 12px; margin: 0;
+            border-bottom: 1px solid var(--border-suave); background: var(--bg-cartao);
+            -webkit-overflow-scrolling: touch;
+        }
+        .chips-mobile a {
+            flex: none; font-size: .8rem; text-decoration: none; color: var(--cor-texto);
+            background: var(--bg-body); border: 1px solid var(--border-suave); border-radius: 999px; padding: 6px 12px;
+            white-space: nowrap;
+        }
+        main { padding-left: 16px; padding-right: 16px; max-width: 100%; }
+        figure.mobile { width: 100%; max-width: 300px; }
+    }
+</style>
+</head>
+<body>
+
+<header class="topo">
+    <h1>📘 Manual ilustrado do Editor de Textos com Comentários Exportáveis JWLIBRARY</h1>
+    <p>Cada passo abaixo foi fotografado direto do aplicativo de verdade — é exatamente isto que você vai ver na tela.</p>
+</header>
+
+<nav class="chips-mobile" aria-label="Ir para a seção">
+    <a href="#visao-geral">Visão geral</a>
+    <a href="#comecar">Começar</a>
+    <a href="#paragrafos">Parágrafos</a>
+    <a href="#notas">Notas</a>
+    <a href="#referencias">Referências</a>
+    <a href="#pre-busca">Pré-busca</a>
+    <a href="#selecionar">Selecionar/excluir</a>
+    <a href="#leitura">Modo leitura</a>
+    <a href="#destacar">Destacar</a>
+    <a href="#largura">Largura do texto</a>
+    <a href="#mapa-mental">Mapa mental</a>
+    <a href="#exportar">Exportar</a>
+    <a href="#salvar">Salvar</a>
+    <a href="#tema">Tema e instalação</a>
+</nav>
+
+<div class="layout">
+<nav class="sumario" aria-label="Sumário">
+    <strong>Neste manual</strong>
+    <ol>
+        <li><a href="#visao-geral">Visão geral da tela</a></li>
+        <li><a href="#comecar">Criar, abrir e continuar um esboço</a></li>
+        <li><a href="#paragrafos">Parágrafos: recuo, ocultar, imagem</a></li>
+        <li><a href="#notas">Notas pessoais por parágrafo</a></li>
+        <li><a href="#referencias">Segurar uma referência e trazer o texto</a></li>
+        <li><a href="#pre-busca">Pré-busca em segundo plano</a></li>
+        <li><a href="#selecionar">Selecionar e excluir vários parágrafos</a></li>
+        <li><a href="#leitura">Modo leitura</a></li>
+        <li><a href="#destacar">Destacar e formatar o texto</a></li>
+        <li><a href="#largura">Largura do texto em telas grandes</a></li>
+        <li><a href="#mapa-mental">Mapa mental do esboço</a></li>
+        <li><a href="#exportar">Exportar: .jwlibrary, .html, .mhtml, PDF</a></li>
+        <li><a href="#salvar">Salvar: rascunho e conta Google</a></li>
+        <li><a href="#tema">Tema escuro e instalar como aplicativo</a></li>
+    </ol>
+</nav>
+
+<main>
+
+<section id="visao-geral">
+    <h2><span class="num">1</span>Visão geral da tela</h2>
+    <p>Cada parágrafo do esboço aparece com um número (<b>§</b>) e uma caixa própria. Basta tocar para escrever — a tecla <b>Enter</b> sempre cria o próximo parágrafo. Referências bíblicas e de publicações digitadas no texto (como <b>Tg 4:8</b> ou <b>rs 191</b>) viram link sozinhas assim que você sai do parágrafo.</p>
+    <div class="figuras">
+        <figure class="mobile"><img src="manual-imgs/01-visao-geral.webp" width="430" height="900" loading="lazy" alt="Esboço pessoal com título, parágrafos e referências já convertidas em link."><figcaption>Um esboço recém-criado: título, parágrafos numerados e duas referências (bíblica e de publicação) já viraram link.</figcaption></figure>
+    </div>
+</section>
+
+<section id="comecar">
+    <h2><span class="num">2</span>Criar, abrir e continuar um esboço</h2>
+    <p>O botão <b>📂 Abrir</b>, na barra de cima, reúne todas as formas de começar: um esboço pessoal em branco (a ferramenta pede um título), um arquivo <b>.docx</b>, <b>.html</b>, <b>.mhtml</b> ou <b>.pdf</b> já pronto, uma página da internet, um backup <b>.jwlibrary</b>, uma publicação <b>.jwpub</b> — ou simplesmente <b>continuar de onde parou</b>, já que o rascunho fica guardado neste navegador. No <b>.pdf</b> só o texto é aproveitado (recuo e formatação original não são preservados), com títulos reconhecidos pelo tamanho da letra ou pelo negrito.</p>
+    <div class="figuras">
+        <figure class="mobile"><img src="manual-imgs/09-menu-abrir.webp" width="430" height="900" loading="lazy" alt="Menu Abrir com as opções de criar ou importar um esboço."><figcaption>O menu "Abrir": esboço em branco, importar um arquivo, ou continuar de onde parou.</figcaption></figure>
+    </div>
+</section>
+
+<section id="paragrafos">
+    <h2><span class="num">3</span>Parágrafos: recuo, ocultar, imagem</h2>
+    <p>Ao tocar num parágrafo, aparecem os botões de ação: <b>comentar</b>, <b>aumentar/diminuir o recuo</b> (a hierarquia do esboço), <b>ocultar</b>, <b>inserir imagem abaixo</b>, <b>adicionar outro parágrafo</b> e <b>excluir</b>. Uma imagem já inserida ganha sua própria fileira de botões — mover para o lado, ajustar o tamanho em %, mover para cima/baixo e excluir.</p>
+    <div class="figuras">
+        <figure class="mobile"><img src="manual-imgs/03-paragrafo-acoes.webp" width="430" height="900" loading="lazy" alt="Parágrafo selecionado mostrando os botões de ação e uma imagem inserida logo abaixo."><figcaption>Parágrafo selecionado (botões de ação visíveis) com uma imagem inserida logo abaixo, também com seus próprios controles.</figcaption></figure>
+    </div>
+</section>
+
+<section id="notas">
+    <h2><span class="num">4</span>Notas pessoais por parágrafo</h2>
+    <p>Cada parágrafo já nasce com uma caixa de nota pronta — ela só aparece quando o parágrafo é selecionado. Dá para escolher uma cor (as mesmas seis cores de marcador do JW Library), dar um título à nota e, se precisar de mais de uma nota no mesmo parágrafo, o botão verde <b>+</b> cria outra.</p>
+    <div class="figuras">
+        <figure class="mobile"><img src="manual-imgs/02-caixa-de-nota.webp" width="430" height="900" loading="lazy" alt="Caixa de nota preenchida, com cor amarela escolhida, sob um parágrafo." ><figcaption>Uma nota com cor escolhida, pronta para ser exportada junto com o parágrafo.</figcaption></figure>
+    </div>
+</section>
+
+<section id="referencias">
+    <h2><span class="num">5</span>Segurar uma referência e trazer o texto</h2>
+    <p>Segure o dedo (ou o botão do mouse) sobre uma referência já virada link — bíblica ou de publicação — para abrir as opções <b>Trazer como parágrafo</b> ou <b>Trazer como nota</b>. A ferramenta tenta buscar o texto sozinha no wol.jw.org; se a internet ou os serviços de busca estiverem indisponíveis, ela mostra um caminho manual bem claro: abrir a página, copiar o trecho e colar de volta.</p>
+    <div class="figuras">
+        <figure class="mobile"><img src="manual-imgs/04-segurar-referencia.webp" width="430" height="900" loading="lazy" alt="Barra na parte de baixo da tela com as opções Trazer como parágrafo e Trazer como nota."><figcaption>Depois de segurar a referência, aparecem as duas opções na parte de baixo da tela.</figcaption></figure>
+        <figure class="mobile"><img src="manual-imgs/05-trazer-texto.webp" width="430" height="900" loading="lazy" alt="Janela Trazer o texto da referência, com o caminho manual explicado passo a passo."><figcaption>A janela "Trazer o texto da referência" — aqui, no caminho manual (sem internet disponível); quando a busca automática funciona, o texto já aparece pronto para revisar.</figcaption></figure>
+    </div>
+</section>
+
+<section id="pre-busca">
+    <h2><span class="num">6</span>Pré-busca em segundo plano</h2>
+    <p>No menu <b>⋯ Mais</b> existe a opção <b>Pré-buscar textos em segundo plano</b>: com ela ligada, o aplicativo já vai buscando o texto das referências do esboço antes mesmo de você segurar o link — assim, na hora de trazer o texto, ele já está pronto, guardado neste navegador.</p>
+    <div class="figuras">
+        <figure class="mobile"><img src="manual-imgs/14-menu-mais.webp" width="430" height="900" loading="lazy" alt="Menu Mais com a opção Pré-buscar textos em segundo plano, o manual ilustrado e instalar como aplicativo."><figcaption>O menu "Mais": instalar como aplicativo, pré-busca em segundo plano, ajuda e este manual.</figcaption></figure>
+    </div>
+</section>
+
+<section id="selecionar">
+    <h2><span class="num">7</span>Selecionar e excluir vários parágrafos</h2>
+    <p>O botão <b>☑ Selecionar</b>, na barra de cima, entra num modo em que basta tocar nos parágrafos para marcá-los (notas e imagens saem junto com o parágrafo marcado). Um painel fixo na parte de baixo mostra quantos foram marcados e oferece <b>Todos</b>, <b>Nenhum</b>, <b>Inverter</b>, <b>Intervalo</b> e <b>Excluir</b>.</p>
+    <div class="figuras">
+        <figure class="mobile"><img src="manual-imgs/06-selecionar-excluir.webp" width="430" height="900" loading="lazy" alt="Dois parágrafos marcados com check vermelho, e o painel inferior mostrando 2 parágrafos marcados de 6."><figcaption>Dois parágrafos marcados (contorno vermelho) e o painel de ações na parte de baixo da tela.</figcaption></figure>
+    </div>
+</section>
+
+<section id="leitura">
+    <h2><span class="num">8</span>Modo leitura</h2>
+    <p>O botão <b>📖</b>, no canto da tela, alterna para o modo leitura: os números de parágrafo somem, o texto fica mais limpo e as notas aparecem em destaque — bom para revisar ou usar o esboço na hora de falar, sem o visual "de edição".</p>
+    <div class="figuras">
+        <figure class="mobile"><img src="manual-imgs/07-modo-leitura.webp" width="430" height="900" loading="lazy" alt="Esboço em modo leitura, sem números de parágrafo, com a nota em destaque."><figcaption>O mesmo esboço da seção 1, agora em modo leitura.</figcaption></figure>
+    </div>
+</section>
+
+<section id="destacar">
+    <h2><span class="num">9</span>Destacar e formatar o texto</h2>
+    <p>Só no modo leitura: ao selecionar um trecho de texto, aparece uma barra com cores de destaque, negrito e sublinhado — útil para marcar o que você quer realçar na hora de usar o esboço.</p>
+    <div class="figuras">
+        <figure class="mobile"><img src="manual-imgs/08-destacar-formatar.webp" width="430" height="900" loading="lazy" alt="Trecho de texto destacado em amarelo, com aviso Destaque aplicado na parte de baixo."><figcaption>O trecho "libertados do medo" foi destacado — o aviso embaixo confirma e oferece desfazer.</figcaption></figure>
+    </div>
+</section>
+
+<section id="largura">
+    <h2><span class="num">10</span>Largura do texto em telas grandes</h2>
+    <p>No menu <b>👁 Exibir</b>, o controle <b>Largura do texto</b> alterna entre <b>Estreito</b>, <b>Médio</b> e <b>Largo</b> — vale tanto na edição quanto no modo leitura, e só faz diferença em telas a partir de tablets/computadores (no celular, o texto sempre ocupa a tela toda).</p>
+    <div class="figuras">
+        <figure class="mobile"><img src="manual-imgs/13-menu-exibir.webp" width="430" height="900" loading="lazy" alt="Menu Exibir mostrando o controle Largura do texto, agora em Largo." ><figcaption>O menu "Exibir", com a largura atual do texto mostrada no próprio botão.</figcaption></figure>
+        <figure class="desktop"><img src="manual-imgs/16-largura-tela-grande.webp" width="1440" height="900" loading="lazy" alt="Esboço em modo leitura numa tela grande, com largura 'Largo' ocupando boa parte da tela."><figcaption>Em telas grandes, com "Largo" escolhido, o texto usa uma coluna confortável sem se esticar a ponto de cansar a leitura.</figcaption></figure>
+    </div>
+</section>
+
+<section id="mapa-mental">
+    <h2><span class="num">11</span>Mapa mental do esboço</h2>
+    <p>Ainda no menu <b>👁 Exibir</b>, o botão <b>Mapa mental</b> troca a visualização normal (parágrafos) por balões ligados ao assunto principal, seguindo a mesma hierarquia de recuo do esboço — cada nível de recuo ganha sua cor, sempre a mesma não importa o "ramo" da árvore, valendo igualmente para título, subtítulo, parágrafo e nota (as notas aparecem como mini-balões ao lado do parágrafo a que pertencem). Uma nota com texto bíblico trazido da web (pelo "Trazer") sempre ganha uma cor própria, diferente das demais, pra se destacar como citação trazida. Na sub-barra que aparece embaixo dá para escolher entre três formas de organizar os balões (árvore horizontal, árvore vertical ou radial, com a ideia principal no centro), ajustar o zoom ou mandar ajustar sozinho à tela, e sair voltando ao esboço normal.</p>
+    <p>O mapa começa mostrando só a ideia principal. Tocar num balão abre os filhos dele, escondendo o resto da árvore — uma navegação por etapas, pensada para telas pequenas, onde mostrar tudo de uma vez deixaria os balões amontoados. Ao abrir um ramo, a tela rola sozinha até o início do primeiro balão revelado (não fica centralizada no meio do grupo) — o balão que você tocou pode sair da tela, de propósito, porque o foco passou pro nível que acabou de abrir. Tocar de novo num balão que já está aberto fecha aquele ramo; se houver um balão irmão logo depois (ainda não visto), o foco pula direto pra ele, continuando a leitura pra frente — só fica parado no balão fechado quando ele for o último da fileira. Um balão sem filho (uma folha, ou uma nota) só fica destacado ao ser tocado. Três botões ajudam a se mover: <b>Voltar</b> sobe um nível sem precisar achar o balão certo na tela, <b>Reiniciar</b> volta direto pra mostrar só a ideia principal, e <b>Mostrar tudo</b> alterna pra ver a árvore inteira de uma vez — tocando dali num balão que tem filhos, volta a navegar por etapas focado ali; no modo radial, cada balão (menos a ideia principal) ganha um numerozinho mostrando a ordem de leitura, útil justamente quando tudo está visível ao mesmo tempo. O botão de índice (lista) sempre lista a árvore inteira, mesmo com quase tudo fechado na tela, e escolher um item nele pula direto pra lá. Os balões nunca se sobrepõem, em nenhum dos três modos. No celular, dá pra afastar dois dedos (pinça) pra ampliar o mapa e aproximar pra reduzir, e os botões de zoom da sub-barra mantêm o ponto que estava no meio da tela no mesmo lugar depois de ampliar/reduzir, em vez de recomeçar do canto. Um parágrafo com imagem ganha um mini-balão próprio com a figura e a legenda, encaixado no lugar certo da hierarquia, junto com as notas. Enquanto o mapa está aberto, só o link de referência bíblica continua funcionando dentro dos balões — qualquer outro link (fonte, link original importado) fica sem ação, pra não atrapalhar o toque de abrir/fechar balão.</p>
+    <div class="figuras">
+        <figure class="desktop"><img src="manual-imgs/17-mapa-mental.webp" width="1440" height="900" loading="lazy" alt="Esboço mostrado como mapa mental, com 'Mostrar tudo' ativado: balão da ideia principal à esquerda, ligado aos balões de cada parágrafo, com uma nota como mini-balão à direita." ><figcaption>O mesmo esboço das seções anteriores, agora como mapa mental (árvore horizontal) com "Mostrar tudo" ativado — a nota do 2º parágrafo aparece como um mini-balão à direita. Por padrão, o mapa abre mostrando só a ideia principal, e vai se abrindo conforme você toca nos balões.</figcaption></figure>
+    </div>
+    <p>O botão de baixar (.html), ali mesmo na sub-barra, gera um arquivo separado, somente leitura, que abre em qualquer navegador sem precisar deste app — útil pra guardar, enviar ou consultar o mapa mental num aparelho sem o app aberto. Esse arquivo tem a mesma navegação de toque da tela (abrir/fechar balão, Voltar, Reiniciar, Mostrar tudo, trocar organização, zoom por botão/pinça, arrastar com o mouse pra rolar), com as imagens importadas já embutidas, e abre exatamente do jeito que o mapa estava na tela no momento de baixar (mesmos balões abertos, mesma visão). Pelo mesmo motivo do parágrafo anterior, só o link de referência bíblica continua ativo nesse arquivo — os outros tipos de link viram texto comum, sem ação.</p>
+    <div class="caixa-nota">O mapa mental é só para visualizar — a edição do texto continua sempre na visualização normal de parágrafos. Trocar entre as duas visualizações preserva o que estava na tela de cada uma (rolagem do modo parágrafo; balões abertos, organização e zoom do mapa mental); fechar e reabrir o mapa também mantém onde você estava — só começa do zero depois de abrir ou colar um esboço novo.</div>
+</section>
+
+<section id="exportar">
+    <h2><span class="num">12</span>Exportar: .jwlibrary, .html, .mhtml, PDF</h2>
+    <p>O botão <b>⬆ Exportar</b> reúne todas as saídas: o backup <b>.jwlibrary</b> (as notas ancoradas aos parágrafos, para importar no JW Library), o esboço final em <b>.html</b>, uma cópia <b>.mhtml</b> completa (texto, notas e imagens num único arquivo) e a opção de <b>PDF/imprimir</b>, com colunas, orientação e um layout limpo sem caixas nem números — pensado para uso físico, em papel.</p>
+    <div class="figuras">
+        <figure class="mobile"><img src="manual-imgs/10-menu-exportar.webp" width="430" height="900" loading="lazy" alt="Menu Exportar com as opções .jwlibrary, .html, .mhtml, PDF, copiar notas e Google Drive."><figcaption>O menu "Exportar", com todas as saídas disponíveis.</figcaption></figure>
+        <figure class="mobile"><img src="manual-imgs/11-opcoes-pdf.webp" width="430" height="900" loading="lazy" alt="Janela de opções do PDF, com colunas por página, páginas por folha, orientação e layout limpo."><figcaption>As opções do PDF: colunas, páginas por folha, orientação e layout limpo (sem caixas nem números).</figcaption></figure>
+    </div>
+</section>
+
+<section id="salvar">
+    <h2><span class="num">13</span>Salvar: rascunho e conta Google</h2>
+    <p>O botão <b>💾 Salvar</b> guarda um rascunho direto neste navegador (e também o faz sozinho, de tempos em tempos) — dá para restaurar o último rascunho a qualquer momento. Quem quiser levar o esboço para outro aparelho pode entrar com a <b>conta Google</b> e salvar na nuvem.</p>
+    <div class="figuras">
+        <figure class="mobile"><img src="manual-imgs/12-menu-salvar.webp" width="430" height="900" loading="lazy" alt="Menu Salvar com rascunho local e conta Google."><figcaption>O menu "Salvar": rascunho neste navegador ou conta Google para salvar na nuvem.</figcaption></figure>
+    </div>
+</section>
+
+<section id="tema">
+    <h2><span class="num">14</span>Tema escuro e instalar como aplicativo</h2>
+    <p>O tema escuro (lua, no menu <b>👁 Exibir</b>) deixa a tela mais confortável à noite. E, com este manual fazendo parte do pacote instalável, o item <b>Instalar como aplicativo</b> (menu <b>⋯ Mais</b>) coloca o editor na tela inicial do celular ou computador, funcionando mesmo sem internet depois da primeira abertura.</p>
+    <div class="figuras">
+        <figure class="mobile"><img src="manual-imgs/15-tema-escuro.webp" width="430" height="900" loading="lazy" alt="O mesmo esboço com o tema escuro ativado."><figcaption>O tema escuro, com as mesmas cores de destaque adaptadas para contraste confortável.</figcaption></figure>
+    </div>
+    <p class="voltar"><a href="#visao-geral">↑ Voltar ao início do manual</a></p>
+</section>
+
+</main>
+</div>
+
+<p class="rodape">Manual gerado a partir do aplicativo de verdade — cada imagem é uma captura real da interface, não um desenho. Pode fechar esta aba a qualquer momento: ela não interfere no esboço que você estava editando.</p>
+
+</body>
+</html>
