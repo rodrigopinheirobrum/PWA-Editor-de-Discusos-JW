@@ -3,7 +3,7 @@
    - A PÁGINA abre direto da cópia guardada (nunca espera a rede) e é atualizada em segundo plano para a próxima abertura.
    - As BIBLIOTECAS (cdnjs, versões fixas) ficam num cache próprio: baixadas uma vez e nunca mais revalidadas.
    Para publicar uma versão nova: troque VERSAO abaixo (isso faz os aparelhos baixarem de novo). */
-const VERSAO = 'v4-20-34';
+const VERSAO = 'v4-20-38';
 const CACHE_APP = 'editor-esbocos-app-' + VERSAO;
 const CACHE_LIBS = 'editor-esbocos-libs-1';   // só muda se alguma biblioteca mudar de versão no index.html
 const CACHE_IMG_REMOTA = 'editor-esbocos-img-remota-1';   // imagens "ligadas pelo endereço" (fora do jw.org/.mht): guardadas na 1ª vez que carregam
